@@ -1,0 +1,29 @@
+import nltk, string
+import numpy as np
+from nltk.tokenize import word_tokenize
+from nltk.corpus import stopwords
+
+nltk.download('punkt')
+nltk.download('punkt_tab')
+nltk.download('stopwords')
+
+reviews = ["The product quality is excellent!",
+           "The delivery service is very slow.",
+           "The product is good and useful.",
+           "The customer support is extremely helpful!"]
+
+stop = set(stopwords.words('english'))
+
+filtered = []
+
+for r in reviews:
+    r = r.lower().translate(str.maketrans('', '', string.punctuation))
+    words = word_tokenize(r)
+    filtered.append([w for w in words if w not in stop])
+
+counts = np.array([len(x) for x in filtered])
+
+print(filtered)
+print("Counts:", counts)
+print("Average:", np.mean(counts))
+print("Maximum:", np.argmax(counts) + 1)
